@@ -22,7 +22,7 @@ index.html            Estructura de la app (ruta, lección, modal)
 manifest.webmanifest  Datos para instalarla como app (nombre, ícono, colores)
 sw.js                 Service worker: instalación y uso sin internet
 img/                  Íconos de la app (192, 512, maskable y 180 para iPhone)
-supabase/             esquema.sql, clave-admin.sql, admin.sql y restablecer-clave.sql
+supabase/             esquema.sql, recuperar.sql, clave-admin.sql, admin.sql y restablecer-clave.sql
 herramientas/         Script para armar la versión de un solo archivo
 dist/                 Versión de un solo archivo generada (no se edita a mano)
 css/
@@ -52,6 +52,8 @@ js/
   ui/leccion.js       Motor de lección: vidas, comprobar, feedback, resultado
   ui/ruta.js          Dibuja el mapa y la guía de cada unidad
   ui/vistas.js        Glosario, progreso, panel derecho y modal
+  ui/compartir.js     Código QR y enlace para compartir la app
+  ui/recuperar.js     Pregunta secreta para recuperar la contraseña
   ui/acceso.js        Pantalla de registro e inicio de sesión
   ui/admin.js         Panel NAF: participantes y reporte Excel/CSV (solo administradores)
   app.js              Arranque y navegación (#ruta, #glosario, #progreso)
@@ -129,7 +131,8 @@ y escribir la clave del NAF. Se abre la pestaña **Panel NAF** con todos los par
 - Tras 5 intentos fallidos, esa cuenta queda bloqueada para el modo administrador (se desbloquea con el mismo archivo).
 - También se puede dar el rol a alguien directamente con `supabase/admin.sql`.
 
-**Contraseña olvidada:** no hay recuperación por correo. El docente abre `supabase/restablecer-clave.sql`,
+**Contraseña olvidada:** cada persona la recupera con su **pregunta secreta** (ejecuta una vez `supabase/recuperar.sql`
+en el *SQL Editor*). Se elige al registrarse o en *Mi progreso → Ajustes*. Si no la tiene, el docente abre `supabase/restablecer-clave.sql`,
 cambia el usuario y la contraseña nueva, y lo ejecuta en el *SQL Editor*.
 
 ## Versión de un solo archivo (artefacto)

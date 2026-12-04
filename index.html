@@ -42,6 +42,7 @@
         <a href="#glosario" data-vista="glosario" class="nav-item"><span data-icono="book-open"></span> Glosario</a>
         <a href="#progreso" data-vista="progreso" class="nav-item"><span data-icono="chart-column"></span> Mi progreso</a>
         <a href="#admin" data-vista="admin" class="nav-item solo-admin" hidden><span data-icono="shield-check"></span> Panel NAF</a>
+        <button type="button" class="nav-item nav-compartir" data-compartir aria-label="Compartir con QR"><span data-icono="qr-code"></span> Compartir QR</button>
       </nav>
       <div class="sidebar-marcas">
         <small>Un proyecto de</small>
@@ -54,6 +55,7 @@
     <main class="main">
       <header class="topbar">
         <a class="topbar-logo" href="#ruta"><img src="img/naf-simbolo.png" alt="" width="30" height="30"> NAF<b>Aprende</b></a>
+        <button class="btn-icono btn-qr" type="button" data-compartir aria-label="Compartir la app con un código QR" data-icono="qr-code"></button>
         <div class="stat" title="Días seguidos practicando"><span data-icono="flame"></span> <b id="top-racha">0</b></div>
         <div class="stat stat-xp" title="Experiencia total"><span data-icono="zap"></span> <b id="top-xp">0</b></div>
       </header>
@@ -192,6 +194,8 @@
   <script src="js/ui/leccion.js"></script>
   <script src="js/ui/ruta.js"></script>
   <script src="js/ui/vistas.js"></script>
+  <script src="js/ui/compartir.js"></script>
+  <script src="js/ui/recuperar.js"></script>
   <script src="js/ui/acceso.js"></script>
   <script src="js/ui/admin.js"></script>
   <script src="js/app.js"></script>

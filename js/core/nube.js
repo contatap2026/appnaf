@@ -191,7 +191,7 @@ NAF.Nube = (function () {
   }
 
   /** Crea la cuenta: el nombre es el que se muestra; usuario y contraseña sirven para entrar. */
-  async function registrar({ nombre, usuario, clave }) {
+  async function registrar({ nombre, usuario, clave, secreta }) {
     const { data, error } = await cliente.auth.signUp({
       email: correoInterno(usuario),
       password: clave,
@@ -204,7 +204,11 @@ NAF.Nube = (function () {
     }
     // Sin sesión = Supabase sigue pidiendo confirmar el correo (que no existe)
     if (!data.session) throw new Error(traducir({ message: "Email not confirmed" }));
+    // Si falla, la cuenta igual queda creada: puede configurarla luego en «Mi progreso»
+    let preguntaGuardada = true;
+    if (secreta) await guardarPregunta(secreta).catch(() => { preguntaGuardada = false; });
     await alEntrar(data.session);
+    return { preguntaGuardada };
   }
 
   async function entrar({ usuario, clave }) {
@@ -212,6 +216,30 @@ NAF.Nube = (function () {
     if (error) throw new Error(traducir(error));
     await alEntrar(data.session);
   }
+
+  /* ---------- Pregunta secreta y recuperación de contraseña ---------- */
+  /** «  San José! » → «sanjose»: así no importan tildes, mayúsculas ni espacios. */
+  const normalizarRespuesta = (texto) => String(texto || "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  async function llamar(funcion, datos) {
+    if (!cliente) throw new Error("Necesitas internet para hacer esto.");
+    const { data, error } = await cliente.rpc(funcion, datos);
+    if (error) {
+      if (error.code === "PGRST202") throw new Error("Esta opción aún no está habilitada. Avisa a tu docente del NAF.");
+      throw new Error(traducir(error));
+    }
+    return data;
+  }
+
+  const guardarPregunta = ({ pregunta, respuesta }) =>
+    llamar("guardar_pregunta", { p_pregunta: pregunta, p_respuesta: normalizarRespuesta(respuesta) });
+
+  const verPregunta = (usuario) => llamar("ver_pregunta", { p_usuario: normalizarUsuario(usuario) });
+
+  /** Devuelve "ok", "incorrecta" o "bloqueada". */
+  const recuperarClave = ({ usuario, respuesta, clave }) =>
+    llamar("recuperar_clave", { p_usuario: normalizarUsuario(usuario), p_respuesta: normalizarRespuesta(respuesta), p_clave: clave });
 
   /* ---------- Modo administrador ---------- */
   /** Verifica la clave en Supabase (allí está guardada cifrada). Devuelve true si se activó. */
@@ -265,6 +293,7 @@ NAF.Nube = (function () {
     get esAdmin() { return Boolean(perfil && perfil.esAdmin); },
     iniciar, registrar, entrar, salir, normalizarUsuario,
     activarAdmin, dejarAdmin, reporte,
+    normalizarRespuesta, guardarPregunta, verPregunta, recuperarClave,
     fusionar // expuesto para pruebas
   };
 })();

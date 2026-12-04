@@ -170,6 +170,15 @@ NAF.Vistas = (function () {
           <span>${NAF.icono("trash-2")} Reiniciar mi progreso</span>
           <button class="btn btn-blanco" id="ajuste-reiniciar" style="min-height:40px;color:var(--rojo)">Reiniciar</button>
         </div>
+        <div class="ajuste" style="border-top:2px solid var(--borde)">
+          <span>${NAF.icono("qr-code")} Compartir la app</span>
+          <button class="btn btn-blanco" data-compartir style="min-height:40px">Ver QR</button>
+        </div>
+        ${NAF.Nube.conectado ? `
+        <div class="ajuste" style="border-top:2px solid var(--borde)">
+          <span>${NAF.icono("key-round")} Pregunta secreta</span>
+          <button class="btn btn-blanco" id="ajuste-pregunta" style="min-height:40px">Configurar</button>
+        </div>` : ""}
         ${NAF.Nube.conectado ? `
         <div class="ajuste" style="border-top:2px solid var(--borde)">
           <span>${NAF.icono("shield-check")} Modo administrador</span>
@@ -195,6 +204,8 @@ NAF.Vistas = (function () {
       e.currentTarget.setAttribute("aria-checked", NAF.Progreso.sonido);
       NAF.Sonido.tap();
     });
+    const botonPregunta = $("ajuste-pregunta");
+    if (botonPregunta) botonPregunta.addEventListener("click", NAF.Pregunta.configurar);
     const botonAdmin = $("ajuste-admin");
     if (botonAdmin) botonAdmin.addEventListener("click", pedirClaveAdmin);
     const dejarAdmin = $("ajuste-dejar-admin");

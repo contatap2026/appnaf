@@ -89,3 +89,16 @@
 .estado-nube.sincronizado { color: var(--ok-texto); }
 .estado-nube.pendiente, .estado-nube.subiendo { color: var(--dorado-oscuro); }
 .estado-nube.local { color: var(--texto-suave); }
+
+/* Pregunta secreta */
+.campo select, .campos-hoja input {
+  width: 100%; min-height: 48px; padding: 0 12px; border-radius: 12px;
+  border: 2px solid var(--borde); background: var(--superficie); color: inherit; font: inherit;
+}
+.campos-hoja { display: flex; flex-direction: column; gap: 14px; width: 100%; text-align: left; }
+
+/* Compartir con QR */
+.qr-imagen { width: min(240px, 70vw); height: auto; border-radius: 14px; background: #fff; }
+.qr-enlace { font-size: 13px; font-weight: 700; word-break: break-all; user-select: all; }
+.topbar .btn-qr { color: var(--certus-texto); }
+.nav-compartir { border: 2px solid transparent; background: transparent; cursor: pointer; font-family: inherit; text-align: left; }

@@ -6,7 +6,7 @@
    Si agregas archivos (p. ej. una unidad nueva), súmalos a ARCHIVOS
    y sube la VERSION.
    ========================================================= */
-const VERSION = "naf-aprende-v14";
+const VERSION = "naf-aprende-v15";
 
 const ARCHIVOS = [
   "./",
@@ -43,12 +43,15 @@ const ARCHIVOS = [
   "./js/ui/ruta.js",
   "./js/ui/vistas.js",
   "./js/app.js",
+  "./js/ui/compartir.js",
+  "./js/ui/recuperar.js",
   "./img/icono-180.png",
   "./img/icono-192.png",
   "./img/icono-512.png",
   "./img/naf-simbolo.png",
   "./img/logo-naf.png",
-  "./img/logo-certus.png"
+  "./img/logo-certus.png",
+  "./img/qr-app.png"
 ];
 
 self.addEventListener("install", (e) => {
